@@ -1,0 +1,47 @@
+html {
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+        font-family: 'Roboto', sans-serif;
+}
+
+.container {
+    height: 500px;  
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.display {
+    width: 50%;
+    margin: auto;
+    text-align: center;
+}
+
+.game {
+    height: 400px;
+    width: 400px;
+    margin: auto;
+}
+
+.row {
+    height: 33%;
+    width: 100%;
+    display: flex;
+    flex-flow: row;
+    flex-wrap: nowrap;
+}
+
+.col {
+    width: 33%;
+    border: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 7rem;
+}
+
+
