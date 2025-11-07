@@ -36,6 +36,8 @@ const game = (function gameBoard(){
 
     const setBoard = function () {
         const boxes = document.querySelectorAll(".col");
+        const reset = document.querySelector(".reset");
+        console.log(this.players)
         for (const [index, box] of boxes.entries()){
             box.innerText = "";
             box.id = index;
@@ -53,14 +55,27 @@ const game = (function gameBoard(){
             });
             this.board.push(box);
         }
-    }
+        
+        reset.addEventListener("click", () => this.resetBoard());
+    };
 
-    const freezeBoard = function () {
+    const resetBoard = function () {
+        this.gameOver = false;
+        this.turn = 0;
+        this.plays = 0;
+        this.winner = 0;
+        console.log(this.players);
+        this.players[0].turn = true;
+        this.players[1].turn = false;
+
         const boxes = document.querySelectorAll(".col");
+        const winner = document.querySelector(".winner");
+        winner.innerText = "";
         for (const box of boxes) {
-            box.removeEventListener("click");
+            box.innerText = "";
         }
-    }
+    };
+
     const addPlayer = function (player) {
         if (players.length > 2) {
             console.log("Cannot add more players");
@@ -141,7 +156,7 @@ const game = (function gameBoard(){
             this.winner = (this.board[1].innerText === "X") ? 0 : 1;
             console.log(this.winner);
         }
-        else if (this.board[2].innerText === this.board[5].innerText && this.board[5].innerText === this.board[7].innerText && this.board[7].innerText !== "") {
+        else if (this.board[2].innerText === this.board[5].innerText && this.board[5].innerText === this.board[8].innerText && this.board[8].innerText !== "") {
             this.gameOver = true;
             this.winner = (this.board[2].innerText === "X") ? 0 : 1;
             console.log(this.winner);
@@ -157,7 +172,7 @@ const game = (function gameBoard(){
         return true;
     };
 
-    return {board, gameOver, turn, players, handleMove, addPlayer, checkWin, winner, setBoard, freezeBoard, plays};
+    return {board, gameOver, turn, players, handleMove, addPlayer, checkWin, winner, setBoard, resetBoard, plays};
 })();
 
 const player1 = Player();
